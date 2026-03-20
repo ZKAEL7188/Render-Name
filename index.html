@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Nama Keren & Imut - By Zkael</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Font Sangar: Black Ops One (military style) -->
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
+    <!-- Font Imut: Pacifico (handwriting cute) -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Font Default -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .mode-btn {
+            padding: 12px 30px;
+            border: 3px solid #ddd;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .mode-btn.sangar {
+            color: #e74c3c;
+            border-color: #e74c3c;
+        }
+
+        .mode-btn.sangar:hover, .mode-btn.sangar.active {
+            background: #e74c3c;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .mode-btn.imut {
+            color: #ff69b4;
+            border-color: #ff69b4;
+        }
+
+        .mode-btn.imut:hover, .mode-btn.imut.active {
+            background: #ff69b4;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.2em;
+            border: 3px solid #ddd;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input[type="text"]:focus {
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(118, 75, 162, 0.6);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 20px;
+            display: none;
+            animation: slideUp 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* SANGAR MODE STYLING */
+        .result-container.sangar-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border: 4px solid #e74c3c;
+            box-shadow: 0 10px 40px rgba(231, 76, 60, 0.3), inset 0 0 30px rgba(231, 76, 60, 0.1);
+        }
+
+        .sangar-mode .result-label {
+            color: #e74c3c;
+            font-family: 'Black Ops One', cursive;
+            font-size: 1.2em;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.8);
+            margin-bottom: 15px;
+        }
+
+        .sangar-mode .result-name {
+            font-family: 'Black Ops One', cursive;
+            font-size: 2.2em;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 10px rgba(231, 76, 60, 0.8),
+                0 0 20px rgba(231, 76, 60, 0.5),
+                3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            word-wrap: break-word;
+            line-height: 1.3;
+        }
+
+        .sangar-mode .result-desc {
+            color: #aaa;
+            font-size: 1em;
+            line-height: 1.6;
+            font-style: italic;
+            border-top: 2px solid rgba(231, 76, 60, 0.3);
+            padding-top: 15px;
+        }
+
+        /* Efek glitch untuk mode sangar */
+        .sangar-mode .result-name {
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { text-shadow: 0 0 10px rgba(231, 76, 60, 0.8), 0 0 20px rgba(231, 76, 60, 0.5); }
+            25% { text-shadow: -2px 0 10px rgba(0, 255, 0, 0.8), 2px 0 10px rgba(255, 0, 0, 0.8); }
+            50% { text-shadow: 2px 0 10px rgba(0, 255, 0, 0.8), -2px 0 10px rgba(255, 0, 0, 0.8); }
+            75% { text-shadow: 0 0 10px rgba(231, 76, 60, 0.8), 0 0 30px rgba(231, 76, 60, 0.8); }
+        }
+
+        /* IMUT MODE STYLING */
+        .result-container.imut-mode {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #fff5ee 100%);
+            border: 4px solid #ff69b4;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+        }
+
+        .imut-mode .result-label {
+            color: #ff1493;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .imut-mode .result-name {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5em;
+            color: #ff1493;
+            letter-spacing: 1px;
+            text-shadow: 
+                2px 2px 4px rgba(255, 105, 180, 0.3),
+                0 0 20px rgba(255, 182, 193, 0.5);
+            margin-bottom: 20px;
+            word-wrap: break-word;
+            line-height: 1.4;
+            position: relative;
+            display: inline-block;
+        }
+
+        .imut-mode .result-desc {
+            color: #d63384;
+            font-size: 1.1em;
+            line-height: 1.6;
+            font-family: 'Pacifico', cursive;
+            border-top: 2px dashed rgba(255, 105, 180, 0.4);
+            padding-top: 15px;
+        }
+
+        /* Hiasan Imut - Floating Decorations */
+        .imut-decoration {
+            position: absolute;
+            font-size: 2em;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .imut-decoration:nth-child(1) { top: 10px; left: 10px; animation-delay: 0s; }
+        .imut-decoration:nth-child(2) { top: 10px; right: 10px; animation-delay: 0.5s; }
+        .imut-decoration:nth-child(3) { bottom: 10px; left: 15px; animation-delay: 1s; }
+        .imut-decoration:nth-child(4) { bottom: 10px; right: 15px; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        /* Hiasan Sangar - Tech corners */
+        .sangar-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #e74c3c;
+            pointer-events: none;
+        }
+
+        .sangar-decoration:nth-child(1) { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+        .sangar-decoration:nth-child(2) { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+        .sangar-decoration:nth-child(3) { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+        .sangar-decoration:nth-child(4) { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .loading {
+            display: none;
+            margin: 20px 0;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #764ba2;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .history {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .history h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .history-item {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .history-name {
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .history-type {
+            font-size: 0.75em;
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .history-type.sangar {
+            background: #e74c3c;
+            font-family: 'Black Ops One', cursive;
+        }
+
+        .history-type.imut {
+            background: #ff69b4;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .made-by {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #ddd;
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .sangar-mode .copy-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .sangar-mode .copy-btn:hover {
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .imut-mode .copy-btn {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .imut-mode .copy-btn:hover {
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        /* Animasi tambahan */
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="bounce">✨ Generator Nama ✨</h1>
+        <p class="subtitle">Ubah nama biasamu jadi Sangar 🔥 atau Imut 🌸!</p>
+        
+        <div class="mode-selector">
+            <button class="mode-btn sangar" onclick="selectMode('sangar')">🔥 SANGAR</button>
+            <button class="mode-btn imut" onclick="selectMode('imut')">🌸 IMUT</button>
+        </div>
+        
+        <div class="input-group">
+            <input type="text" id="namaInput" placeholder="Masukkan nama kamu..." autocomplete="off">
+        </div>
+        
+        <button class="generate-btn pulse" onclick="generateName()">🎲 Generate Nama!</button>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 10px; color: #666;">Sedang meracik nama...</p>
+        </div>
+        
+        <div class="result-container" id="result">
+            <!-- Decorations will be added by JS -->
+            <div class="result-label" id="resultLabel">MODE SANGAR</div>
+            <div class="result-name" id="resultName">Xx_DarkShadowSlayer_xX</div>
+            <div class="result-desc" id="resultDesc">Nama ini cocok untuk penguasa kegelapan!</div>
+            <button class="copy-btn" onclick="copyName()">📋 Copy Nama</button>
+        </div>
+        
+        <div class="history" id="historySection" style="display: none;">
+            <h3>📜 Riwayat Generate</h3>
+            <div id="historyList"></div>
+        </div>
+        
+        <div class="footer">
+            <p>💡 Tips: Coba generate berkali-kali untuk hasil berbeda!</p>
+        </div>
+        
+        <div class="made-by">
+            🚀 Made by <span style="color: #667eea;">Zkael</span> with ☕ & 💜
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'sangar';
+        let history = [];
+
+        // Database nama SANGAR (Badass)
+        const sangarPrefixes = [
+            "Dark", "Shadow", "Blood", "Death", "Night", "Soul", "Demon", "Dragon", 
+            "Thunder", "Storm", "Iron", "Steel", "Black", "Crimson", "Phantom", 
+            "Ghost", "Reaper", "Venom", "Blade", "Raven", "Wolf", "Alpha", "Omega",
+            "Cyber", "Neon", "Toxic", "Frost", "Ember", "Void", "Chaos", "Sinister",
+            "Savage", "Brutal", "Vicious", "Ruthless", "Merciless", "Fatal", "Lethal",
+            "Xx_", "xX_", "Pro_", "ML_", "Sultan_", "Raja_", "Dewa_", "Sang_"
+        ];
+
+        const sangarSuffixes = [
+            "Slayer", "Killer", "Hunter", "Reaper", "Destroyer", "Assassin", "Warrior",
+            "Knight", "Lord", "King", "Master", "Legend", "Beast", "Predator", "Viper",
+            "Phoenix", "Hydra", "Cerberus", "Leviathan", "Berserker", "Executioner",
+            "xX", "Xx", "_Pro", "_ML", "_GG", "_OP", "_Sultan", "_Dewa", "_Maut", "_Hitam"
+        ];
+
+        const sangarTitles = [
+            "Sang Penguasa Kegelapan", "Pembunuh Bayaran Legendaris", "Raja Neraka yang Bangkit",
+            "Dewa Perang Abadi", "Legenda Hidup yang Tak Terkalahkan", "Monster dari Dimensi Lain",
+            "Sang Eksekutor Tanpa Ampun", "Pemburu Jiwa Malam", "Titan Kehancuran Dunia",
+            "Sang Pemusnah Umat Manusia", "Lord of Eternal Darkness", "Master of Total Disaster",
+            "Sang Penakluk Galaksi", "Penguasa Elemental Api", "Raja Darah dan Badai",
+            "Shadow Walker dari Abad Ke-9"
+        ];
+
+        // Database nama IMUT (Cute)
+        const imutPrefixes = [
+            "Baby", "Little", "Tiny", "Cute", "Sweet", "Honey", "Sugar", "Bunny", 
+            "Kitty", "Puppy", "Mochi", "Marshmallow", "Cotton", "Bubble", "Sparkle",
+            "Twinkle", "Glitter", "Rainbow", "Sunny", "Cloudy", "Star", "Moon", "Angel",
+            "Cherry", "Peach", "Berry", "Milk", "Cream", "Cookie", "Candy", "Lollipop",
+            "Kiki", "Mimi", "Lala", "Nana", "Fufu", "Chuchu", "Momo", "Yoyo", "Cici",
+            "Putri", "Bunga", "Cinta", "Sayang", "Imut", "Lucu", "Gemes", "Mungil"
+        ];
+
+        const imutSuffixes = [
+            "Chan", "Kun", "San", "Tan", "Chi", "Mi", "Nyah", "Wawa", "Puff", "Fluff",
+            "Boo", "Belle", "Bear", "Pie", "Cake", "Pudding", "Jelly", "Waffle", "Donut",
+            "Mochi", "Mallow", "Drop", "Pop", "Bun", "Ball", "Puff", "Cloud", "Star",
+            "Candy", "Sugar", "Honey", "Love", "Heart", "Kiss", "Hug", "Cuddle", "Snuggle"
+        ];
+
+        const imutTitles = [
+            "Anak Kesayangan Semesta yang Gemoy", "Bocil Imut Paling Lucu Sedunia",
+            "Makhluk Menggemaskan dari Planet Kawaii", "Bayi Awan yang Fluffy",
+            "Putri Kecil Manis Seperti Gula", "Bola Bulu yang Menggemaskan Hati",
+            "Cotton Candy Berjalan yang Manis", "Starlight Cuddle Paling Imut",
+            "Sugar Rush Cutie Pie", "Marshmallow Hidup yang Squishy",
+            "Bunny Hop yang Melompat-lompat Lucu", "Kitten Paw yang Menggaruk Hati",
+            "Puppy Eyes yang Bikin Gemas", "Sweetie Pie dengan Senyum Manis",
+            "Honey Bun yang Lembut", "Little Angel dari Surga"
+        ];
+
+        // Hiasan Imut (Emoji & Simbol)
+        const imutDecorations = ['🌸', '💖', '✨', '🎀', '🌷', '💕', '🦋', '🌈', '⭐', '🍬'];
+        
+        // Hiasan untuk nama Imut
+        const imutNameDecorations = ['♡', '✿', '❀', '☆', '♪', '✧', '◕‿◕', '💖', '🌸', '🎀'];
+
+        function selectMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.mode-btn.${mode}`).classList.add('active');
+            
+            const input = document.getElementById('namaInput');
+            if (mode === 'sangar') {
+                input.placeholder = "Contoh: Budi → xX_DarkBudiSlayer_Xx";
+            } else {
+                input.placeholder = "Contoh: Ani → 🌸 BabyAniChan~♡ 🌸";
+            }
+        }
+
+        function generateName() {
+            const nama = document.getElementById('namaInput').value.trim();
+            
+            if (!nama) {
+                alert("Masukkan nama dulu dong! 🤔");
+                return;
+            }
+            
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('result').classList.remove('show');
+            
+            setTimeout(() => {
+                let result;
+                if (currentMode === 'sangar') {
+                    result = generateSangarName(nama);
+                } else {
+                    result = generateImutName(nama);
+                }
+                
+                const resultContainer = document.getElementById('result');
+                resultContainer.className = `result-container ${currentMode}-mode show`;
+                
+                // Add decorations
+                addDecorations(resultContainer);
+                
+                document.getElementById('resultLabel').textContent = currentMode === 'sangar' ? '🔥 MODE SANGAR 🔥' : '🌸 MODE IMUT 🌸';
+                document.getElementById('resultName').textContent = result.name;
+                document.getElementById('resultDesc').textContent = result.desc;
+                
+                document.getElementById('loading').classList.remove('show');
+                
+                addToHistory(nama, result.name, currentMode);
+            }, 1000);
+        }
+
+        function addDecorations(container) {
+            // Clear old decorations
+            container.querySelectorAll('.imut-decoration, .sangar-decoration').forEach(el => el.remove());
+            
+            if (currentMode === 'imut') {
+                // Add 4 floating decorations for imut mode
+                for (let i = 0; i < 4; i++) {
+                    const deco = document.createElement('div');
+                    deco.className = 'imut-decoration';
+                    deco.textContent = imutDecorations[i];
+                    container.appendChild(deco);
+                }
+            } else {
+                // Add 4 corner decorations for sangar mode
+                for (let i = 0; i < 4; i++) {
+                    const deco = document.createElement('div');
+                    deco.className = 'sangar-decoration';
+                    container.appendChild(deco);
+                }
+            }
+        }
+
+        function generateSangarName(nama) {
+            const prefix = sangarPrefixes[Math.floor(Math.random() * sangarPrefixes.length)];
+            const suffix = sangarSuffixes[Math.floor(Math.random() * sangarSuffixes.length)];
+            const title = sangarTitles[Math.floor(Math.random() * sangarTitles.length)];
+            
+            const formats = [
+                `${prefix}${nama}${suffix}`,
+                `${prefix}_${nama}_${suffix}`,
+                `xX_${prefix}${nama}${suffix}_Xx`,
+                `${prefix}${nama}xX${suffix}Xx`,
+                `xX${prefix}${nama}${suffix}Xx`,
+                `${nama}The${suffix}`,
+                `${prefix}Of${nama}`,
+                `Lord_${nama}_${suffix}`,
+                `xX_${nama}Slayer_Xx`,
+                `Pro_${prefix}${nama}`
+            ];
+            
+            const selectedFormat = formats[Math.floor(Math.random() * formats.length)];
+            
+            return {
+                name: selectedFormat,
+                desc: `⚔️ "${selectedFormat}" - ${title}. Nama ini mengandung aura kekuatan dan ketakutan. Siapapun yang melihat akan gentar! ⚔️`
+            };
+        }
+
+        function generateImutName(nama) {
+            const prefix = imutPrefixes[Math.floor(Math.random() * imutPrefixes.length)];
+            const suffix = imutSuffixes[Math.floor(Math.random() * imutSuffixes.length)];
+            const title = imutTitles[Math.floor(Math.random() * imutTitles.length)];
+            const deco1 = imutNameDecorations[Math.floor(Math.random() * imutNameDecorations.length)];
+            const deco2 = imutNameDecorations[Math.floor(Math.random() * imutNameDecorations.length)];
+            const flower = imutDecorations[Math.floor(Math.random() * imutDecorations.length)];
+            
+            const formats = [
+                `${flower} ${prefix}${nama}${suffix}~${deco1}`,
+                `${deco1} ${nama}${suffix}~${deco2}`,
+                `${flower} ${prefix}~${nama}~${suffix}`,
+                `${deco1} ${nama}Chan${deco2}`,
+                `${flower} ${prefix}${nama}Chan~${deco1}`,
+                `${deco1} ${nama}Baby${suffix}${deco2}`,
+                `${flower} Little${nama}${suffix}~`,
+                `${deco1} ${nama}Cake${deco2}`,
+                `${flower} Baby${nama}~${deco1}`,
+                `${deco1} ${nama}Puff${deco2}`,
+                `${flower} ${prefix}${nama}~${deco1}`,
+                `${deco1} ${nama}${suffix}${deco2} ${flower}`
+            ];
+            
+            const selectedFormat = formats[Math.floor(Math.random() * formats.length)];
+            
+            return {
+                name: selectedFormat,
+                desc: `💖 "${selectedFormat}" - ${title}. Nama ini memancarkan keimutan level maksimal! Bikin orang pengen cubit dan sayang! 💖`
+            };
+        }
+
+        function addToHistory(original, generated, mode) {
+            history.unshift({ original, generated, mode, time: new Date().toLocaleTimeString() });
+            if (history.length > 5) history.pop();
+            
+            const historySection = document.getElementById('historySection');
+            const historyList = document.getElementById('historyList');
+            
+            historySection.style.display = 'block';
+            historyList.innerHTML = history.map(item => `
+                <div class="history-item">
+                    <div>
+                        <span style="color: #888;">${item.original}</span> → 
+                        <span class="history-name" style="${item.mode === 'sangar' ? 'font-family: Black Ops One;' : 'font-family: Pacifico; color: #ff1493;'}">${item.generated}</span>
+                    </div>
+                    <span class="history-type ${item.mode}">${item.mode.toUpperCase()}</span>
+                </div>
+            `).join('');
+        }
+
+        function copyName() {
+            const name = document.getElementById('resultName').textContent;
+            navigator.clipboard.writeText(name).then(() => {
+                alert(`Nama "${name}" sudah dicopy! 🎉`);
+            });
+        }
+
+        // Enter key support
+        document.getElementById('namaInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateName();
+            }
+        });
+
+        // Initialize
+        selectMode('sangar');
+    </script>
+</body>
+</html>
